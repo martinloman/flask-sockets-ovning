@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Chat</title>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  </head>
+  <body>
+    <h1>Hej</h1>
+
+    <input
+      type="text"
+      id="messageInput"
+      placeholder="Type a message..."
+      autocomplete="off"
+    />
+    <button id="sendButton">Send</button>
+
+    <!-- Denna div ska innehålla alla meddelanden som kommer från servern. -->
+    <div id="messages">
+
+    </div>
+
+    <script>
+      const socket = io();
+      // messagesDiv refererar till div:en med id "messages"
+      let messagesDiv = document.getElementById("messages");
+
+      // Socket events
+      socket.on("connect", () => {
+        console.log("Connected to server");
+      });
+
+      socket.on("user_connected", () => {
+        // 1. ändra koden så att "Another user connected!" skrivs ut i div:en med id "messages" istället för i konsolen.
+        console.log("Another user connected!");
+      });
+
+      // 4. ta emot meddelande (med event-namnet 'receive_message') från servern och logga det i konsolen
+
+      // 5. ändra koden så att meddelandet skrivs ut i div:en med id "messages" istället för i konsolen.
+
+      //sending messages
+      const sendButton = document.getElementById("sendButton");
+      const messageInput = document.getElementById("messageInput"); 
+      sendButton.addEventListener("click", () => {
+        const message = messageInput.value;
+        // 2. skriv kod här för att skicka meddelandet till servern
+        // med event-namnet 'send_message'.
+        messageInput.value = "";
+      });
+
+      // 7. ta emot notis om frånkopplad användare (med event-namnet 'user_disconnect')
+      // och skriv ut "A user disconnected!" i div:en med id "messages".
+     
+    </script>
+  </body>
+</html>
